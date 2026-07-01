@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environment
+venv/
+.venv/
+
+# Environment variables
+.env
+
+# Database files (has your test account, don't push)
+*.db
+*.sqlite
+*.sqlite3
+
+# OS junk
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Uploads folder contents (runtime files, not needed)
+uploads/*
+!uploads/.gitkeep
+
+##oversized ml model
+ml_models/

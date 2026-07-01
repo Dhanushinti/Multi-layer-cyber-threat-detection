@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SecureChat — Register</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--teal:#00a884;--bg:#111b21;--panel:#202c33;--panel2:#2a3942;--text:#e9edef;--text2:#8696a0;--border:#2a3942}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;align-items:center;justify-content:center}
+.card{background:var(--panel);border-radius:16px;padding:52px 48px;width:460px;max-width:96vw;box-shadow:0 24px 80px rgba(0,0,0,.5)}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:28px}
+.bi{width:42px;height:42px;background:var(--teal);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px}
+.brand h1{font-size:20px;font-weight:700}
+.brand h1 span{color:var(--teal)}
+h2{font-size:22px;font-weight:700;margin-bottom:4px}
+.sub{font-size:13px;color:var(--text2);margin-bottom:28px}
+.err{background:rgba(241,92,109,.12);border:1px solid rgba(241,92,109,.3);color:#fca5a5;border-radius:9px;padding:11px 14px;font-size:13px;margin-bottom:14px;display:none}
+.ok{background:rgba(0,168,132,.1);border:1px solid rgba(0,168,132,.3);color:#6ee7d8;border-radius:9px;padding:11px 14px;font-size:13px;margin-bottom:14px;display:none}
+.fg{margin-bottom:16px}
+label{display:block;font-size:11px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:.8px;margin-bottom:7px}
+input{width:100%;padding:13px 16px;background:var(--panel2);border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:14px;font-family:'Inter',sans-serif;outline:none;transition:all .2s}
+input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(0,168,132,.15)}
+input::placeholder{color:#4a5a65}
+.colors{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.c{width:30px;height:30px;border-radius:50%;cursor:pointer;border:3px solid transparent;transition:all .2s}
+.c.sel{border-color:#fff;transform:scale(1.15)}
+.btn{width:100%;padding:14px;background:var(--teal);border:none;border-radius:10px;color:#111b21;font-size:14px;font-weight:700;font-family:'Inter',sans-serif;cursor:pointer;margin-top:8px;transition:all .15s}
+.btn:hover{background:#00c99c;transform:translateY(-1px)}
+.btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.link{text-align:center;font-size:13px;color:var(--text2);margin-top:18px}
+.link a{color:var(--teal);text-decoration:none;font-weight:600}
+.sp{display:inline-block;width:14px;height:14px;border:2px solid rgba(0,0,0,.2);border-top-color:#111;border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-right:6px}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="brand"><div class="bi">🛡</div><h1>Secure<span>Chat</span></h1></div>
+  <h2>Create account</h2>
+  <p class="sub">Join the most secure messaging platform</p>
+  <div class="err" id="err"></div>
+  <div class="ok" id="ok"></div>
+  <div class="fg"><label>Username</label><input id="u" type="text" placeholder="unique_username"></div>
+  <div class="fg"><label>Display Name</label><input id="dn" type="text" placeholder="Your Name"></div>
+  <div class="fg"><label>Password</label><input id="p" type="password" placeholder="Min 6 characters"></div>
+  <div class="fg">
+    <label>Avatar Color</label>
+    <div class="colors" id="cols">
+      <div class="c sel" style="background:#00a884" data-c="#00a884" onclick="pick(this)"></div>
+      <div class="c" style="background:#7c3aed" data-c="#7c3aed" onclick="pick(this)"></div>
+      <div class="c" style="background:#db2777" data-c="#db2777" onclick="pick(this)"></div>
+      <div class="c" style="background:#d97706" data-c="#d97706" onclick="pick(this)"></div>
+      <div class="c" style="background:#059669" data-c="#059669" onclick="pick(this)"></div>
+      <div class="c" style="background:#2563eb" data-c="#2563eb" onclick="pick(this)"></div>
+      <div class="c" style="background:#dc2626" data-c="#dc2626" onclick="pick(this)"></div>
+    </div>
+  </div>
+  <button class="btn" id="btn" onclick="go()">Create Account</button>
+  <div class="link">Already have an account? <a href="/login">Sign in →</a></div>
+</div>
+<script>
+let col='#00a884';
+function pick(el){document.querySelectorAll('.c').forEach(c=>c.classList.remove('sel'));el.classList.add('sel');col=el.dataset.c}
+document.addEventListener('keydown',e=>{if(e.key==='Enter')go()});
+async function go(){
+  const btn=document.getElementById('btn'),err=document.getElementById('err'),ok=document.getElementById('ok');
+  err.style.display='none';ok.style.display='none';
+  const u=document.getElementById('u').value.trim(),dn=document.getElementById('dn').value.trim(),p=document.getElementById('p').value;
+  if(!u||!p){show('All fields required');return}
+  if(u.length<3){show('Username min 3 chars');return}
+  if(p.length<6){show('Password min 6 chars');return}
+  btn.disabled=true;btn.innerHTML='<span class="sp"></span>Creating…';
+  try{
+    const r=await fetch('/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:u,display_name:dn||u,password:p,avatar_color:col})});
+    const d=await r.json();
+    if(d.ok){ok.textContent='Account created! Redirecting…';ok.style.display='block';setTimeout(()=>window.location.href=d.redirect,1200)}
+    else{show(d.error||'Failed');btn.disabled=false;btn.textContent='Create Account'}
+  }catch{show('Network error');btn.disabled=false;btn.textContent='Create Account'}
+}
+function show(m){const e=document.getElementById('err');e.textContent=m;e.style.display='block'}
+</script>
+</body></html>

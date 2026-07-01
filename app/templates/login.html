@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SecureChat</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--wa-teal:#00a884;--wa-bg:#111b21;--wa-panel:#202c33;--wa-panel2:#2a3942;--wa-text:#e9edef;--wa-text2:#8696a0;--wa-border:#2a3942;--wa-green:#00a884;--danger:#f15c6d;--warn:#e9c46a}
+body{font-family:'Inter',sans-serif;background:var(--wa-bg);color:var(--wa-text);height:100vh;display:flex;align-items:center;justify-content:center;position:relative}
+body::before{content:'';position:fixed;inset:0;background:linear-gradient(135deg,#0d1f17 0%,#111b21 50%,#0a1520 100%);z-index:-1}
+.card{background:var(--wa-panel);border-radius:16px;overflow:hidden;width:840px;max-width:96vw;display:flex;box-shadow:0 32px 100px rgba(0,0,0,.6)}
+.left{flex:1;background:linear-gradient(160deg,#0d2318 0%,#111b21 100%);padding:56px 48px;display:flex;flex-direction:column;gap:24px;position:relative;border-right:1px solid var(--wa-border)}
+.brand{display:flex;align-items:center;gap:14px}
+.brand-icon{width:52px;height:52px;background:var(--wa-teal);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px}
+.brand h1{font-size:26px;font-weight:700;letter-spacing:-.5px;color:var(--wa-text)}
+.brand h1 span{color:var(--wa-teal)}
+.tagline{font-size:14px;color:var(--wa-text2);line-height:1.7;max-width:300px}
+.chips{display:flex;flex-direction:column;gap:10px}
+.chip{display:flex;align-items:center;gap:10px;font-size:13px;color:#a8b8c0;background:rgba(255,255,255,.04);padding:10px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.06)}
+.chip-icon{font-size:16px;flex-shrink:0}
+.scan-card{background:rgba(0,168,132,.06);border:1px solid rgba(0,168,132,.15);border-radius:12px;padding:16px}
+.scan-row{height:10px;border-radius:5px;margin-bottom:7px;position:relative;overflow:hidden}
+.scan-row:last-child{margin:0}
+.scan-fill{height:100%;border-radius:5px;animation:pulse 2.5s ease-in-out infinite}
+.scan-row.b .scan-fill{background:rgba(0,168,132,.5);width:65%;animation-delay:0s}
+.scan-row.r .scan-fill{background:rgba(241,92,109,.5);width:88%;animation-delay:.4s}
+.scan-row.y .scan-fill{background:rgba(233,196,106,.5);width:72%;animation-delay:.8s}
+.scan-row.b2 .scan-fill{background:rgba(0,168,132,.3);width:45%;animation-delay:1.2s}
+@keyframes pulse{0%,100%{opacity:.5}50%{opacity:1}}
+.scan-label{font-size:10px;font-family:'Inter',monospace;color:var(--wa-text2);margin-bottom:8px;letter-spacing:.5px;text-transform:uppercase}
+.right{width:400px;padding:56px 48px;display:flex;flex-direction:column;justify-content:center}
+h2{font-size:22px;font-weight:700;margin-bottom:4px}
+.sub{font-size:13px;color:var(--wa-text2);margin-bottom:32px}
+.err{background:rgba(241,92,109,.12);border:1px solid rgba(241,92,109,.3);color:#fca5a5;border-radius:9px;padding:11px 14px;font-size:13px;margin-bottom:14px;display:none}
+.fg{margin-bottom:18px}
+label{display:block;font-size:11px;font-weight:600;color:var(--wa-text2);text-transform:uppercase;letter-spacing:.8px;margin-bottom:7px}
+input{width:100%;padding:13px 16px;background:var(--wa-panel2);border:1px solid var(--wa-border);border-radius:10px;color:var(--wa-text);font-size:14px;font-family:'Inter',sans-serif;outline:none;transition:border-color .2s,box-shadow .2s}
+input:focus{border-color:var(--wa-teal);box-shadow:0 0 0 3px rgba(0,168,132,.15)}
+input::placeholder{color:#4a5a65}
+.btn{width:100%;padding:14px;background:var(--wa-teal);border:none;border-radius:10px;color:#111b21;font-size:14px;font-weight:700;font-family:'Inter',sans-serif;cursor:pointer;transition:all .15s;letter-spacing:.2px;margin-top:4px}
+.btn:hover{background:#00c99c;transform:translateY(-1px);box-shadow:0 8px 24px rgba(0,168,132,.35)}
+.btn:active{transform:none}
+.btn:disabled{opacity:.6;cursor:not-allowed;transform:none;box-shadow:none}
+.div{display:flex;align-items:center;gap:12px;color:var(--wa-text2);font-size:12px;margin:20px 0}
+.div::before,.div::after{content:'';flex:1;height:1px;background:var(--wa-border)}
+.link{text-align:center;font-size:13px;color:var(--wa-text2)}
+.link a{color:var(--wa-teal);text-decoration:none;font-weight:600}
+.link a:hover{text-decoration:underline}
+.sp{display:inline-block;width:14px;height:14px;border:2px solid rgba(0,0,0,.2);border-top-color:#111;border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-right:6px}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="left">
+    <div class="brand"><div class="brand-icon">🛡</div><h1>Secure<span>Chat</span></h1></div>
+    <p class="tagline">End-to-end secure messaging with real-time AI threat detection on every link.</p>
+    <div class="chips">
+      <div class="chip"><span class="chip-icon">🤖</span>DistilBERT + XGBoost dual-layer analysis</div>
+      <div class="chip"><span class="chip-icon">🔒</span>Sandboxed link opening — zero risk</div>
+      <div class="chip"><span class="chip-icon">📄</span>QR code & document URL extraction</div>
+    </div>
+    <div class="scan-card">
+      <div class="scan-label">Live scan activity</div>
+      <div class="scan-row b"><div class="scan-fill"></div></div>
+      <div class="scan-row r"><div class="scan-fill"></div></div>
+      <div class="scan-row y"><div class="scan-fill"></div></div>
+      <div class="scan-row b2"><div class="scan-fill"></div></div>
+    </div>
+  </div>
+  <div class="right">
+    <h2>Welcome back</h2>
+    <p class="sub">Sign in to your secure workspace</p>
+    <div class="err" id="err"></div>
+    <div class="fg"><label>Username</label><input id="u" type="text" placeholder="your_username" autocomplete="username"></div>
+    <div class="fg"><label>Password</label><input id="p" type="password" placeholder="••••••••" autocomplete="current-password"></div>
+    <button class="btn" id="btn" onclick="go()">Sign In</button>
+    <div class="div">or</div>
+    <div class="link">New here? <a href="/register">Create account →</a></div>
+  </div>
+</div>
+<script>
+document.addEventListener('keydown', e=>{if(e.key==='Enter')go()});
+async function go(){
+  const btn=document.getElementById('btn'),err=document.getElementById('err');
+  const u=document.getElementById('u').value.trim(),p=document.getElementById('p').value;
+  err.style.display='none';
+  if(!u||!p){show('Please enter username and password');return}
+  btn.disabled=true;btn.innerHTML='<span class="sp"></span>Signing in…';
+  try{
+    const r=await fetch('/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:u,password:p})});
+    const d=await r.json();
+    if(d.ok)window.location.href=d.redirect;
+    else{show(d.error||'Login failed');btn.disabled=false;btn.textContent='Sign In'}
+  }catch{show('Network error');btn.disabled=false;btn.textContent='Sign In'}
+}
+function show(m){const e=document.getElementById('err');e.textContent=m;e.style.display='block'}
+</script>
+</body></html>

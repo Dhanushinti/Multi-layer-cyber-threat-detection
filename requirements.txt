@@ -1,0 +1,40 @@
+# ── Web framework ──────────────────────────────────────
+flask==3.0.3
+flask-socketio==5.3.6
+werkzeug==3.0.3
+
+# ── Async transport (threading — no eventlet needed) ──
+python-socketio==5.11.2
+simple-websocket==1.0.0
+
+# ── HTTP / networking ──────────────────────────────────
+requests==2.32.3
+urllib3==2.2.2
+
+# ── URL / domain analysis ─────────────────────────────
+tldextract==5.1.2
+beautifulsoup4==4.12.3
+lxml==5.2.2
+
+# ── ML — Layer 1 (DistilBERT) ─────────────────────────
+torch==2.3.0
+transformers==4.41.2
+tokenizers==0.19.1
+numpy==1.26.4
+
+# ── ML — Layer 2 (XGBoost) ────────────────────────────
+xgboost==2.0.3
+scikit-learn==1.5.0
+pandas==2.2.2
+
+# ── Document parsing ──────────────────────────────────
+PyPDF2==3.0.1
+python-docx==1.1.2
+openpyxl==3.1.4
+
+# ── QR code decoding ──────────────────────────────────
+Pillow==10.3.0
+pyzbar==0.1.9          # also: sudo apt-get install libzbar0
+
+# ── Utilities ─────────────────────────────────────────
+qrcode==7.4.2

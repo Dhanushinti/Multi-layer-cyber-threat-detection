@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Threat Dashboard - SecureChat</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0b141a;--panel:#202c33;--panel2:#2a3942;--border:#2a3942;--teal:#00a884;--text:#e9edef;--text2:#8696a0;--danger:#f15c6d;--warn:#e9c46a;--safe:#25d366}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.top{background:var(--panel);border-bottom:1px solid var(--border);padding:0 32px;height:56px;display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:10}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
+.li{width:34px;height:34px;background:var(--teal);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.logo span{font-size:17px;font-weight:700}
+.logo b{color:var(--teal)}
+.top-right{margin-left:auto;display:flex;gap:10px}
+.tbtn{padding:7px 16px;border:1px solid var(--border);background:var(--panel2);border-radius:8px;color:var(--text);font-family:'Inter',sans-serif;font-size:13px;font-weight:500;cursor:pointer;text-decoration:none;transition:all .15s}
+.tbtn:hover{background:var(--border);color:#fff}
+.page{max-width:1180px;margin:0 auto;padding:36px 28px}
+.page-title{font-size:26px;font-weight:700;margin-bottom:4px}
+.page-sub{font-size:14px;color:var(--text2);margin-bottom:32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:36px}
+.stat{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:22px;position:relative;overflow:hidden}
+.stat::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:var(--c,var(--teal))}
+.stat-val{font-size:38px;font-weight:700;color:var(--c,var(--text));margin-bottom:4px}
+.stat-lbl{font-size:13px;color:var(--text2)}
+.stat-icon{position:absolute;right:18px;top:18px;font-size:30px;opacity:.18}
+.section{font-size:17px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.section::before{content:'';width:3px;height:18px;background:var(--teal);border-radius:2px;display:inline-block}
+.model-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-bottom:36px}
+.mcard{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mcard-info .mn{font-size:14px;font-weight:600}
+.mcard-info .mm{font-size:12px;color:var(--text2);margin-top:3px}
+.status-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.status-dot.green{background:var(--safe);box-shadow:0 0 8px var(--safe)}
+.status-dot.yellow{background:var(--warn);box-shadow:0 0 8px var(--warn)}
+.mcard-right{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600}
+.mcard-right.green{color:var(--safe)} .mcard-right.yellow{color:var(--warn)}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;padding:9px 14px;font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--text2);border-bottom:1px solid var(--border)}
+td{padding:11px 14px;border-bottom:1px solid rgba(42,57,66,.6);font-size:13px;vertical-align:top}
+tr:last-child td{border:none}
+tr:hover td{background:rgba(255,255,255,.02)}
+.chip{padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;text-transform:uppercase;display:inline-block}
+.chip.safe{background:rgba(37,211,102,.12);color:var(--safe)}
+.chip.suspicious{background:rgba(233,196,106,.12);color:var(--warn)}
+.chip.malicious{background:rgba(241,92,109,.12);color:var(--danger)}
+.url-wrap{display:flex;flex-direction:column;gap:8px;min-width:320px}
+.url-cell{font-family:Consolas,monospace;font-size:11px;color:var(--text2);max-width:360px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.log-box{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:10px 12px;max-width:480px}
+.log-title{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--teal);margin-bottom:6px}
+.log-lines{font-family:Consolas,monospace;font-size:11px;line-height:1.55;color:var(--text2);white-space:pre-wrap;word-break:break-word}
+.reason-list{margin-top:8px;color:var(--text);font-size:12px;line-height:1.5}
+.reason-list div{margin-top:3px}
+.empty{text-align:center;padding:60px;color:var(--text2)}
+.empty span{font-size:48px;display:block;margin-bottom:12px;opacity:.2}
+.tbl-wrap{background:var(--panel);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+</style>
+</head>
+<body>
+<div class="top">
+  <a class="logo" href="/chat"><div class="li">S</div><span>Secure<b>Chat</b></span></a>
+  <div class="top-right">
+    <a class="tbtn" href="/chat">Back to Chat</a>
+    <a class="tbtn" href="/logout">Logout</a>
+  </div>
+</div>
+<div class="page">
+  <div class="page-title">Threat Dashboard</div>
+  <div class="page-sub">Security analytics for {{ me.display_name }}</div>
+
+  <div class="grid">
+    <div class="stat" style="--c:var(--teal)">
+      <div class="stat-icon">L</div>
+      <div class="stat-val">{{ counts.total }}</div>
+      <div class="stat-lbl">Total URLs Scanned</div>
+    </div>
+    <div class="stat" style="--c:var(--safe)">
+      <div class="stat-icon">OK</div>
+      <div class="stat-val">{{ counts.safe }}</div>
+      <div class="stat-lbl">Safe Links</div>
+    </div>
+    <div class="stat" style="--c:var(--warn)">
+      <div class="stat-icon">!</div>
+      <div class="stat-val">{{ counts.suspicious }}</div>
+      <div class="stat-lbl">Suspicious</div>
+    </div>
+    <div class="stat" style="--c:var(--danger)">
+      <div class="stat-icon">X</div>
+      <div class="stat-val">{{ counts.malicious }}</div>
+      <div class="stat-lbl">Malicious Blocked</div>
+    </div>
+  </div>
+
+  <div class="section">ML Model Status</div>
+  <div class="model-grid" id="model-grid">
+    <div class="mcard">
+      <div class="mcard-info"><div class="mn">Layer 1 - DistilBERT</div><div class="mm">distilbert_best.pt - Multi-class URL classification</div></div>
+      <div class="mcard-right" id="l1-status"><div class="status-dot yellow"></div>Loading...</div>
+    </div>
+    <div class="mcard">
+      <div class="mcard-info"><div class="mn">Layer 2 - XGBoost</div><div class="mm">xgb_model.json + preprocessor.pkl - Behavioral sandbox</div></div>
+      <div class="mcard-right" id="l2-status"><div class="status-dot yellow"></div>Loading...</div>
+    </div>
+    <div class="mcard">
+      <div class="mcard-info"><div class="mn">HTTP Sandbox Engine</div><div class="mm">Redirect tracking - DOM analysis - JS detection</div></div>
+      <div class="mcard-right green"><div class="status-dot green"></div>Active</div>
+    </div>
+    <div class="mcard">
+      <div class="mcard-info"><div class="mn">Adaptive Fusion Engine</div><div class="mm">Combines L1 + L2 with dynamic confidence weighting</div></div>
+      <div class="mcard-right green"><div class="status-dot green"></div>Active</div>
+    </div>
+  </div>
+
+  <div class="section">All Scanned URLs</div>
+  <div class="tbl-wrap">
+    {% if logs %}
+    <table>
+      <thead><tr>
+        <th>URL</th><th>Verdict</th><th>Threat</th>
+        <th>L1 (DistilBERT)</th><th>L2 (XGBoost)</th><th>Confidence</th><th>Time</th>
+      </tr></thead>
+      <tbody>
+      {% for l in logs %}
+      <tr>
+        <td>
+          <div class="url-wrap">
+            <div class="url-cell" title="{{ l.url }}">{{ l.url[:60] }}{% if l.url|length > 60 %}...{% endif %}</div>
+            <div class="log-box">
+              <div class="log-title">Collected Analysis Log</div>
+              <div class="log-lines">{% for line in l.analysis_log_lines %}{{ line }}{% if not loop.last %}
+{% endif %}{% endfor %}
+
+Redirect chain:
+{{ l.redirect_chain_text }}</div>
+              {% if l.reason_lines %}
+              <div class="reason-list">
+                {% for reason in l.reason_lines %}
+                <div>- {{ reason }}</div>
+                {% endfor %}
+              </div>
+              {% endif %}
+            </div>
+          </div>
+        </td>
+        <td><span class="chip {{ l.final_verdict or 'safe' }}">{{ (l.final_verdict or 'safe').upper() }}</span></td>
+        <td style="color:var(--warn)">{{ l.threat_type or '-' }}</td>
+        <td>{{ (l.l1_label or '-').upper() }}<br><span style="font-size:10px;color:var(--text2)">{{ l.l1_model or '' }}</span></td>
+        <td>{{ (l.l2_label or '-').upper() }}<br><span style="font-size:10px;color:var(--text2)">{{ l.l2_model or '' }}</span></td>
+        <td>{% if l.final_conf %}{{ "%.1f"|format(l.final_conf*100) }}%{% else %}-{% endif %}</td>
+        <td style="color:var(--text2);white-space:nowrap">{{ l.analyzed_at[:16].replace('T',' ') if l.analyzed_at else '-' }}</td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <div class="empty"><span>S</span>No URLs scanned yet - send a message with a link to get started</div>
+    {% endif %}
+  </div>
+</div>
+
+<script>
+async function loadModelStatus() {
+  try {
+    const r = await fetch('/api/model-status');
+    const d = await r.json();
+    const l1 = document.getElementById('l1-status');
+    const l2 = document.getElementById('l2-status');
+    if (d.l1 === 'distilbert') {
+      l1.innerHTML = '<div class="status-dot green"></div>Loaded (DistilBERT)';
+      l1.className = 'mcard-right green';
+    } else {
+      l1.innerHTML = '<div class="status-dot yellow"></div>Heuristic Mode';
+      l1.className = 'mcard-right yellow';
+    }
+    if (d.l2 === 'xgboost') {
+      l2.innerHTML = '<div class="status-dot green"></div>Loaded (XGBoost)';
+      l2.className = 'mcard-right green';
+    } else {
+      l2.innerHTML = '<div class="status-dot yellow"></div>Heuristic Mode';
+      l2.className = 'mcard-right yellow';
+    }
+  } catch(e) {}
+}
+loadModelStatus();
+</script>
+</body>
+</html>
