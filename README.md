@@ -10,6 +10,8 @@ A production-grade WhatsApp-like messaging app with real-time dual-layer AI thre
 ---
 
 ## Setup
+> ⚠️ Model weights (ml_models/) are not included in this repo due to size (255MB).
+> Download from: [Google Drive link here]
 
 ### 1. Place Your Model Files
 
